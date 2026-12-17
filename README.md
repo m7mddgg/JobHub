@@ -56,8 +56,8 @@ erDiagram
     USER ||--o{ APPLICATION : submits
     JOB ||--o{ APPLICATION : receives
     APPLICATION {
-        Long userId
-        Long jobId
+        int userId
+        int jobId
         enum status
     }
 ~~~
@@ -110,3 +110,4 @@ Base URL is http://localhost:8080/api. Registration is public. The client sends 
 ## Demo limitations
 
 Spring Security uses two in-memory accounts. Registering a profile does not create a login. The job page submits applications for user ID 1. Refreshing the browser clears the in-memory login. Before using real candidate data, connect authentication to persisted profiles, derive ownership from the authenticated principal, enforce access checks for records and CVs, and use HTTPS.
+
