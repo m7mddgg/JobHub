@@ -1,0 +1,440 @@
+<div class="admin-container">
+
+  <!-- Page Header -->
+
+  <header class="page-header">
+
+    <div>
+      <span class="eyebrow">MANAGEMENT PORTAL</span>
+      <h1>Admin Dashboard</h1>
+      <p>Manage job opportunities and review applications.</p>
+    </div>
+
+    <span class="admin-badge">
+      <span class="online-dot"></span>
+      Administrator
+    </span>
+
+  </header>
+
+  <!-- Messages -->
+
+  <p class="success-message" *ngIf="message" role="status">
+    {{ message }}
+  </p>
+
+  <p class="error-message" *ngIf="errorMessage" role="alert">
+    {{ errorMessage }}
+  </p>
+
+  <!-- Statistics -->
+
+  <div class="stats-grid">
+
+    <div class="stat-card blue">
+      <span class="stat-label">Total Jobs</span>
+      <h2>{{ jobs.length }}</h2>
+      <p>Listed opportunities</p>
+    </div>
+
+    <div class="stat-card purple">
+      <span class="stat-label">Applications</span>
+      <h2>{{ applications.length }}</h2>
+      <p>Selected job applications</p>
+    </div>
+
+    <div class="stat-card orange">
+      <span class="stat-label">Pending</span>
+      <h2>{{ getApplicationsCount('PENDING') }}</h2>
+      <p>Awaiting review</p>
+    </div>
+
+    <div class="stat-card green">
+      <span class="stat-label">Accepted</span>
+      <h2>{{ getApplicationsCount('ACCEPTED') }}</h2>
+      <p>Successful applications</p>
+    </div>
+
+  </div>
+
+  <!-- Manage Jobs -->
+
+  <section class="admin-section">
+
+    <div class="section-header">
+
+      <div>
+        <h2>{{ job.id ? 'Update Job' : 'Create New Job' }}</h2>
+        <p>Manage your job listing details.</p>
+      </div>
+
+      <span class="section-badge">
+        {{ job.id ? 'Editing' : 'New Listing' }}
+      </span>
+
+    </div>
+
+    <form
+      (ngSubmit)="job.id ? updateJob() : createJob()"
+      #jobForm="ngForm">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+
+          <label for="title">Job Title *</label>
+
+          <input
+            id="title"
+            type="text"
+            name="title"
+            placeholder="e.g. Senior Java Developer"
+            [(ngModel)]="job.title"
+            required>
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="company">Company *</label>
+
+          <input
+            id="company"
+            type="text"
+            name="company"
+            placeholder="Company name"
+            [(ngModel)]="job.company"
+            required>
+
+        </div>
+
+        <div class="form-group full-width">
+
+          <label for="description">Job Description *</label>
+
+          <textarea
+            id="description"
+            name="description"
+            placeholder="Describe the role and responsibilities..."
+            [(ngModel)]="job.description"
+            required>
+          </textarea>
+
+        </div>
+
+        <div class="form-group full-width">
+
+          <label for="requiredSkills">Required Skills</label>
+
+          <input
+            id="requiredSkills"
+            type="text"
+            name="requiredSkills"
+            placeholder="Java, Spring Boot, SQL..."
+            [(ngModel)]="job.requiredSkills">
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="salary">Salary</label>
+
+          <input
+            id="salary"
+            type="number"
+            name="salary"
+            placeholder="Enter salary"
+            [(ngModel)]="job.salary">
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="location">Location</label>
+
+          <input
+            id="location"
+            type="text"
+            name="location"
+            placeholder="e.g. Cairo, Egypt"
+            [(ngModel)]="job.location">
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="jobType">Job Type *</label>
+
+          <select
+            id="jobType"
+            name="jobType"
+            [(ngModel)]="job.jobType"
+            required>
+
+            <option value="">Select job type</option>
+            <option value="FULL_TIME">Full Time</option>
+            <option value="PART_TIME">Part Time</option>
+            <option value="FREELANCE">Freelance</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          *ngIf="job.id"
+          (click)="resetJobForm()">
+
+          Cancel
+
+        </button>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="jobForm.invalid">
+
+          {{ job.id ? 'Save Changes' : '+ Create Job' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+  <!-- Jobs Table -->
+
+  <section class="admin-section">
+
+    <div class="section-header">
+
+      <div>
+        <h2>All Jobs</h2>
+        <p>View and manage published opportunities.</p>
+      </div>
+
+      <span class="count-badge">
+        {{ jobs.length }} Jobs
+      </span>
+
+    </div>
+
+    <div class="table-container" *ngIf="jobs.length > 0">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Job Type</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of jobs">
+
+            <td class="id-cell">#{{ item.id }}</td>
+
+            <td class="job-title">
+              {{ item.title }}
+            </td>
+
+            <td>{{ item.company }}</td>
+
+            <td>{{ item.location }}</td>
+
+            <td>
+              <span class="type-badge">
+                {{ item.jobType }}
+              </span>
+            </td>
+
+            <td>
+
+              <div class="table-actions">
+
+                <button
+                  class="btn btn-edit"
+                  (click)="editJob(item)">
+                  Edit
+                </button>
+
+                <button
+                  class="btn btn-danger"
+                  (click)="deleteJob(item.id)">
+                  Delete
+                </button>
+
+                <button
+                  class="btn btn-view"
+                  (click)="getApplicationsByJobId(item.id)">
+                  View Applicants
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="empty-state" *ngIf="jobs.length === 0">
+      <h3>No jobs available</h3>
+      <p>Create a new job to get started.</p>
+    </div>
+
+  </section>
+
+  <!-- Applications -->
+
+  <section class="admin-section">
+
+    <div class="section-header">
+
+      <div>
+
+        <h2>Job Applications</h2>
+
+        <p *ngIf="selectedJobId !== null">
+          Reviewing applications for job #{{ selectedJobId }}
+        </p>
+
+        <p *ngIf="selectedJobId === null">
+          Select a job to review its applicants.
+        </p>
+
+      </div>
+
+      <span class="count-badge">
+        {{ applications.length }} Applicants
+      </span>
+
+    </div>
+
+    <div
+      class="table-container"
+      *ngIf="applications.length > 0">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Application ID</th>
+            <th>User ID</th>
+            <th>Job ID</th>
+            <th>Status</th>
+            <th>Applied At</th>
+            <th>Actions</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let application of applications">
+
+            <td class="id-cell">
+              #{{ application.id }}
+            </td>
+
+            <td>{{ application.userId }}</td>
+
+            <td>{{ application.jobId }}</td>
+
+            <td>
+
+              <span
+                class="status"
+                [ngClass]="application.status.toLowerCase()">
+
+                {{ application.status }}
+
+              </span>
+
+            </td>
+
+            <td>
+              {{ application.appliedAt | date:'MMM d, y' }}
+            </td>
+
+            <td>
+
+              <div class="table-actions">
+
+                <button
+                  class="btn btn-accept"
+                  (click)="updateApplicationStatus(application.id, 'ACCEPTED')"
+                  [disabled]="application.status === 'ACCEPTED'">
+
+                  Accept
+
+                </button>
+
+                <button
+                  class="btn btn-danger"
+                  (click)="updateApplicationStatus(application.id, 'REJECTED')"
+                  [disabled]="application.status === 'REJECTED'">
+
+                  Reject
+
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div
+      class="empty-state"
+      *ngIf="selectedJobId === null">
+
+      <div class="empty-icon">...</div>
+
+      <h3>No job selected</h3>
+
+      <p>Click View Applicants next to any job.</p>
+
+    </div>
+
+    <div
+      class="empty-state"
+      *ngIf="selectedJobId !== null && applications.length === 0">
+
+      <h3>No applications yet</h3>
+
+      <p>This job has not received any applications.</p>
+
+    </div>
+
+  </section>
+
+  <footer class="dashboard-footer">
+    JobHub &copy; 2026 — Administration Portal
+  </footer>
+
+</div>

@@ -1,0 +1,612 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.profile-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 12px 40px;
+}
+
+/* =========================
+   Page Header
+========================= */
+
+.page-header {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 10px;
+}
+
+.page-header h1 {
+  color: #0f172a;
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =========================
+   Profile Banner
+========================= */
+
+.profile-banner {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  margin-bottom: 28px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+}
+
+.banner-cover {
+  position: relative;
+  overflow: hidden;
+  height: 150px;
+  background: linear-gradient(
+    115deg,
+    #0f172a,
+    #172554,
+    #1d4ed8
+  );
+}
+
+.banner-cover::before {
+  content: '';
+  position: absolute;
+  top: -160px;
+  right: -40px;
+  width: 380px;
+  height: 380px;
+  border: 50px solid rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+}
+
+.banner-cover::after {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: 180px;
+  width: 220px;
+  height: 220px;
+  border: 35px solid rgba(255, 255, 255, 0.04);
+  border-radius: 50%;
+}
+
+.profile-summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 25px 30px 30px;
+}
+
+.avatar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 105px;
+  height: 105px;
+  flex-shrink: 0;
+  margin-top: -75px;
+  background: #eff6ff;
+  color: #2563eb;
+  border: 5px solid #ffffff;
+  border-radius: 25px;
+  font-size: 32px;
+  font-weight: 800;
+  box-shadow: 0 5px 15px rgba(15, 23, 42, 0.10);
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-info h2 {
+  color: #0f172a;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.profile-info p {
+  color: #475569;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.profile-email {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.profile-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 15px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #dbeafe;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================
+   Main Layout
+========================= */
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 25px;
+}
+
+.profile-card,
+.cv-card {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+/* =========================
+   Section Headers
+========================= */
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 22px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.section-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 12px;
+}
+
+.section-header h3 {
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.section-header p {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* =========================
+   Forms
+========================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20px;
+}
+
+.form-group {
+  min-width: 0;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  display: block;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 15px;
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #dbe2ea;
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+}
+
+.form-group textarea {
+  min-height: 125px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.form-group small {
+  display: block;
+  color: #64748b;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.professional-header {
+  margin: 30px 0 24px;
+  padding-top: 25px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.professional-header h3 {
+  color: #0f172a;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.professional-header p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 45px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: #1d4ed8;
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-outline {
+  width: 100%;
+  background: #ffffff;
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+.btn-outline:hover {
+  background: #eff6ff;
+}
+
+/* =========================
+   CV Upload
+========================= */
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px 16px;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.upload-area:focus-within {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.upload-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  background: #dbeafe;
+  color: #2563eb;
+  border-radius: 17px;
+  margin-bottom: 17px;
+}
+
+.upload-area h4,
+.download-area h4 {
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.upload-area p,
+.download-area p {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.file-type {
+  display: inline-block;
+  margin: 13px 0;
+  padding: 5px 10px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.file-input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  margin: 10px 0 15px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #475569;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.file-input::file-selector-button {
+  padding: 8px 10px;
+  margin-right: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.file-input::file-selector-button:hover {
+  background: #dbeafe;
+}
+
+.upload-button {
+  width: 100%;
+}
+
+/* =========================
+   CV Download
+========================= */
+
+.download-area {
+  margin-top: 24px;
+  padding: 24px 0;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.download-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 15px;
+  background: #ecfdf5;
+  color: #047857;
+  border-radius: 13px;
+}
+
+.download-area .btn {
+  margin-top: 18px;
+}
+
+/* =========================
+   Career Tip
+========================= */
+
+.profile-tip {
+  padding: 20px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+}
+
+.tip-label {
+  display: block;
+  color: #1d4ed8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  margin-bottom: 10px;
+}
+
+.profile-tip h4 {
+  color: #1e3a8a;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.profile-tip p {
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================
+   Messages
+========================= */
+
+.success-message,
+.error-message {
+  padding: 14px 18px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.success-message {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.error-message {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* =========================
+   Footer
+========================= */
+
+.profile-footer {
+  margin-top: 35px;
+  padding: 15px 0;
+  color: #64748b;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 1000px) {
+
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .profile-container {
+    padding: 10px 0 30px;
+  }
+
+  .profile-card,
+  .cv-card {
+    padding: 22px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-cover {
+    height: 120px;
+  }
+
+  .profile-summary {
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .avatar {
+    width: 85px;
+    height: 85px;
+    margin-top: -55px;
+    font-size: 27px;
+  }
+
+  .profile-info h2 {
+    font-size: 21px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .profile-card,
+  .cv-card {
+    padding: 18px;
+  }
+
+  .profile-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-info {
+    width: 100%;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  .section-header h3 {
+    font-size: 16px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .btn,
+  input,
+  textarea {
+    transition: none;
+  }
+
+}

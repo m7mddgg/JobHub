@@ -1,0 +1,266 @@
+<div class="auth-container">
+
+  <!-- Branding Panel -->
+
+  <section class="brand-panel">
+
+    <div class="brand-logo">
+      <span class="brand-icon">J</span>
+      JobHub
+    </div>
+
+    <div class="brand-content">
+
+      <span class="brand-badge">
+        YOUR FUTURE STARTS HERE
+      </span>
+
+      <h1>
+        Your next opportunity
+        <span>is waiting.</span>
+      </h1>
+
+      <p>
+        Discover exciting career opportunities, connect with
+        companies and take the next step toward your goals.
+      </p>
+
+      <div class="features">
+
+        <div class="feature">
+          <span class="feature-icon">
+            <svg width="22" height="22"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 aria-hidden="true">
+
+              <rect x="3" y="7" width="18" height="14" rx="2"/>
+              <path d="M8 7V3h8v4M3 13h18"/>
+
+            </svg>
+          </span>
+
+          <div>
+            <h4>Discover Opportunities</h4>
+            <p>Find jobs that match your skills.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+
+          <span class="feature-icon">
+            <svg width="22" height="22"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 aria-hidden="true">
+
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+            </svg>
+          </span>
+
+          <div>
+            <h4>Build Your Profile</h4>
+            <p>Showcase your skills and experience.</p>
+          </div>
+
+        </div>
+
+        <div class="feature">
+
+          <span class="feature-icon">
+            <svg width="22" height="22"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 aria-hidden="true">
+
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M8 12l3 3 5-6"/>
+
+            </svg>
+          </span>
+
+          <div>
+            <h4>Track Applications</h4>
+            <p>Stay updated on your career progress.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="brand-footer">
+      &copy; 2026 JobHub. All rights reserved.
+    </div>
+
+  </section>
+
+  <!-- Login Panel -->
+
+  <section class="login-panel">
+
+    <div class="auth-card">
+
+      <div class="mobile-logo">
+        <span class="brand-icon">J</span>
+        JobHub
+      </div>
+
+      <span class="eyebrow">WELCOME TO JOBHUB</span>
+
+      <h2>Welcome Back!</h2>
+
+      <p class="subtitle">
+        Enter your credentials to access your account.
+      </p>
+
+      <form (ngSubmit)="login()" #loginForm="ngForm">
+
+        <!-- Username -->
+
+        <div class="form-group">
+
+          <label for="username">Username</label>
+
+          <div class="input-wrapper">
+
+            <svg class="input-icon"
+                 width="20" height="20"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 aria-hidden="true">
+
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+            </svg>
+
+            <input
+              id="username"
+              type="text"
+              name="username"
+              placeholder="Enter your username"
+              autocomplete="username"
+              [(ngModel)]="username"
+              required>
+
+          </div>
+
+        </div>
+
+        <!-- Password -->
+
+        <div class="form-group">
+
+          <label for="password">Password</label>
+
+          <div class="input-wrapper">
+
+            <svg class="input-icon"
+                 width="20" height="20"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 aria-hidden="true">
+
+              <rect x="4" y="10" width="16" height="11" rx="2"/>
+              <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+              <path d="M12 14v3"/>
+
+            </svg>
+
+            <input
+              id="password"
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              [(ngModel)]="password"
+              required>
+
+          </div>
+
+        </div>
+
+        <!-- Error Message -->
+
+        <div class="error-message"
+             *ngIf="errorMessage"
+             role="alert">
+
+          {{ errorMessage }}
+
+        </div>
+
+        <!-- Login Button -->
+
+        <button
+          type="submit"
+          class="auth-button"
+          [disabled]="loginForm.invalid || loading">
+
+          <span class="spinner" *ngIf="loading"></span>
+
+          {{ loading ? 'Logging in...' : 'Sign In' }}
+
+          <svg *ngIf="!loading"
+               width="18" height="18"
+               viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2"
+               aria-hidden="true">
+
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+
+          </svg>
+
+        </button>
+
+      </form>
+
+      <div class="auth-footer">
+
+        Don't have an account?
+
+        <a routerLink="/register">
+          Create Account
+        </a>
+
+      </div>
+
+      <div class="security-note">
+
+        <svg width="16" height="16"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             aria-hidden="true">
+
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+          <path d="M9 12l2 2 4-4"/>
+
+        </svg>
+
+        Authorized account access
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

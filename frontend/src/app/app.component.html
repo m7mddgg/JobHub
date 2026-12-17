@@ -1,0 +1,46 @@
+<nav class="main-navbar" *ngIf="authService.isLoggedIn()">
+
+  <div class="navbar-container">
+
+    <a routerLink="/jobs" class="brand">
+      <span class="brand-icon">J</span>
+      <span>JobHub</span>
+    </a>
+
+    <div class="nav-links">
+
+      <a routerLink="/jobs"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{exact: true}">
+        Jobs
+      </a>
+
+      <a routerLink="/profile"
+         routerLinkActive="active">
+        My Profile
+      </a>
+
+      <a routerLink="/applications"
+         routerLinkActive="active">
+        My Applications
+      </a>
+
+      <a routerLink="/admin"
+         routerLinkActive="active">
+        Admin Dashboard
+      </a>
+
+    </div>
+
+    <button class="logout-button" (click)="logout()">
+      Logout
+    </button>
+
+  </div>
+
+</nav>
+
+<main class="page-container">
+  <router-outlet></router-outlet>
+</main>
+

@@ -1,0 +1,13 @@
+**/uploads/
+**/target/
+**/node_modules/
+**/.angular/
+**/dist/
+**/.idea/
+**/.vscode/
+.env*
+*.log
+*.pem
+*.key
+*.pdf
+.DS_Store
