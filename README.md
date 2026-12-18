@@ -13,7 +13,7 @@
 
 | Candidates | Administrators |
 | --- | --- |
-| Register a profile, add skills and upload a CV | Create, edit and remove job postings |
+| Register a profile, add skills and save a CV locally | Create, edit and remove job postings |
 | Browse roles by company, location, pay and skills | Review applications for a specific job |
 | Apply and track application status | Accept or reject pending applications |
 
@@ -42,14 +42,14 @@ flowchart LR
   end
   C -->|HTTP /api| D
   G --> H[(SQL Server)]
-  F --> I[Local CV files]
+  A --> I[Browser localStorage for CVs]
   classDef client fill:#eaf1ff,stroke:#2863df,color:#142448
   classDef server fill:#e6f7ef,stroke:#128257,color:#113e32
   class A,B,C client
   class D,E,F,G server
 ~~~
 
-[Frontend](frontend/src/app) contains the routed pages, guard, interceptor and HTTP services. [Backend](backend/src/main/java/com/jobs/jobhub) separates request handling, business logic and persistence. CV files live under `backend/uploads/cv` and are excluded from Git.
+[Frontend](frontend/src/app) contains the routed pages, guard, interceptor and HTTP services. [Backend](backend/src/main/java/com/jobs/jobhub) separates request handling, business logic and persistence. The profile page saves one PDF per user ID in browser `localStorage` (up to 2 MiB). The file stays in that browser profile and is never sent to the API. Clearing site data removes it.
 
 ~~~mermaid
 erDiagram
@@ -101,7 +101,6 @@ Base URL is http://localhost:8080/api. Registration is public. The client sends 
 | Resource | Routes |
 | --- | --- |
 | Profiles | POST /users · GET or PUT /users/{id} |
-| CV | POST or GET /users/{id}/cv |
 | Jobs | GET or POST /jobs · PUT, PATCH or DELETE /jobs/{id} |
 | Applications | POST /applications · PATCH /applications/{id} |
 | Candidate history | GET /applications/user/{userId} · GET /applications/user/{userId}/page |
@@ -109,5 +108,4 @@ Base URL is http://localhost:8080/api. Registration is public. The client sends 
 
 ## Demo limitations
 
-Spring Security uses two in-memory accounts. Registering a profile does not create a login. The job page submits applications for user ID 1. Refreshing the browser clears the in-memory login. Before using real candidate data, connect authentication to persisted profiles, derive ownership from the authenticated principal, enforce access checks for records and CVs, and use HTTPS.
-
+Spring Security uses two in-memory accounts. Registering a profile does not create a login. The job page submits applications for user ID 1. Refreshing the browser clears the in-memory login. Before using real candidate data, connect authentication to persisted profiles, derive ownership from the authenticated principal, enforce access checks for records, protect local CV data, and use HTTPS.

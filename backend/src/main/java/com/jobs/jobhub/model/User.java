@@ -49,10 +49,6 @@ public class User {
     @Column(name = "experience", length = 1000)
     private String experience;
 
-    @Nationalized
-    @Column(name = "cv_path", length = 500)
-    private String cvPath;
-
     @Enumerated(EnumType.STRING)
     @Column(name = "role", length = 20)
     private Role role = Role.USER;

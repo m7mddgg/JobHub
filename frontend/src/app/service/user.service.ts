@@ -1,41 +1,26 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserService {
 
+  private baseUrl = 'http://localhost:8080/api/users';
+
   constructor(private http: HttpClient) { }
 
-  createUser(user: any) {
-    return this.http.post('http://localhost:8080/api/users', user);
+  createUser(user: any): Observable<any> {
+    return this.http.post<any>(this.baseUrl, user);
   }
 
-  getUserById(id: number) {
-    return this.http.get('http://localhost:8080/api/users/' + id);
+  getUserById(id: number): Observable<any> {
+    return this.http.get<any>(`${this.baseUrl}/${id}`);
   }
 
-  updateUser(id: number, user: any) {
-    return this.http.put('http://localhost:8080/api/users/' + id, user);
-  }
-
-  uploadCv(id: number, file: File) {
-    const formData = new FormData();
-    formData.append('file', file);
-
-    return this.http.post(
-      'http://localhost:8080/api/users/' + id + '/cv',
-      formData,
-      { responseType: 'text' }
-    );
-  }
-
-  downloadCv(id: number) {
-    return this.http.get(
-      'http://localhost:8080/api/users/' + id + '/cv',
-      { responseType: 'blob' }
-    );
+  updateUser(id: number, user: any): Observable<any> {
+    return this.http.put<any>(`${this.baseUrl}/${id}`, user);
   }
 
 }

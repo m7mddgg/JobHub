@@ -14,6 +14,8 @@ export class ProfileComponent implements OnInit {
   message = '';
   errorMessage = '';
 
+  selectedFile!: File;
+
   constructor(private userService: UserService) { }
 
   ngOnInit(): void {
@@ -21,6 +23,7 @@ export class ProfileComponent implements OnInit {
   }
 
   getUser(): void {
+
     this.userService.getUserById(this.userId).subscribe({
 
       next: (data: any) => {
@@ -33,6 +36,7 @@ export class ProfileComponent implements OnInit {
       }
 
     });
+
   }
 
   updateProfile(): void {
@@ -55,58 +59,87 @@ export class ProfileComponent implements OnInit {
     });
 
   }
-  selectedFile!: File;
+
   onFileSelected(event: any): void {
-  this.selectedFile = event.target.files[0];
+
+    this.selectedFile = event.target.files[0];
+
+    this.message = '';
+    this.errorMessage = '';
+
   }
+
   uploadCv(): void {
 
-  if (!this.selectedFile) {
-    this.errorMessage = 'Please select a PDF file';
-    return;
-  }
+    this.message = '';
+    this.errorMessage = '';
 
-  this.userService.uploadCv(this.userId, this.selectedFile)
-    .subscribe({
-
-      next: response => {
-        this.message = 'CV uploaded successfully';
-        this.errorMessage = '';
-      },
-
-      error: error => {
-        this.errorMessage = 'CV upload failed';
-        console.log(error);
-      }
-
-    });
-  }
-  downloadCv(): void {
-
-  this.userService.downloadCv(this.userId).subscribe({
-
-    next: (response: Blob) => {
-
-      const fileURL = window.URL.createObjectURL(response);
-
-      const link = document.createElement('a');
-
-      link.href = fileURL;
-      link.download = 'my-cv.pdf';
-
-      link.click();
-
-      window.URL.revokeObjectURL(fileURL);
-
-    },
-
-    error: error => {
-      this.errorMessage = 'CV download failed';
-      console.log(error);
+    if (!this.selectedFile) {
+      this.errorMessage = 'Please select a PDF file';
+      return;
     }
 
-  });
+    if (this.selectedFile.type !== 'application/pdf') {
+      this.errorMessage = 'Only PDF files are allowed';
+      return;
+    }
 
-}
+    if (this.selectedFile.size > 2 * 1024 * 1024) {
+      this.errorMessage = 'File size must not exceed 2 MB';
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+
+      try {
+
+        localStorage.setItem(
+          'jobhub_cv_' + this.userId,
+          reader.result as string
+        );
+
+        this.message = 'CV uploaded successfully';
+
+      } catch (error) {
+
+        this.errorMessage = 'Unable to save CV';
+
+      }
+
+    };
+
+    reader.onerror = () => {
+      this.errorMessage = 'Unable to read CV';
+    };
+
+    reader.readAsDataURL(this.selectedFile);
+
+  }
+
+  downloadCv(): void {
+
+    this.message = '';
+    this.errorMessage = '';
+
+    const cv = localStorage.getItem(
+      'jobhub_cv_' + this.userId
+    );
+
+    if (!cv) {
+      this.errorMessage = 'No CV uploaded yet';
+      return;
+    }
+
+    const link = document.createElement('a');
+
+    link.href = cv;
+    link.download = 'my-cv.pdf';
+    link.click();
+
+    this.message = 'CV downloaded successfully';
+
+  }
 
 }
